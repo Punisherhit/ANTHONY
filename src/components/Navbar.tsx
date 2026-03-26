@@ -62,13 +62,13 @@ const Navbar = () => {
           )}
 
           <div className="flex items-center gap-2 ml-2 border-l border-border pl-4">
-            <a href="https://github.com/anthonyderic" target="_blank" rel="noopener noreferrer" className="p-2 text-muted-foreground hover:text-primary transition-colors" aria-label="GitHub">
+            <a href="https://github.com/Punisherhit" target="_blank" rel="noopener noreferrer" className="p-2 text-muted-foreground hover:text-primary transition-colors" aria-label="GitHub">
               <Github size={18} />
             </a>
-            <a href="tel:+1234567890" className="p-2 text-muted-foreground hover:text-primary transition-colors" aria-label="Phone">
+            <a href="tel:+245103120054" className="p-2 text-muted-foreground hover:text-primary transition-colors" aria-label="Phone">
               <Phone size={18} />
             </a>
-            <a href="mailto:anthonyderic@email.com" className="p-2 text-muted-foreground hover:text-primary transition-colors" aria-label="Email">
+            <a href="mailto:antondewin457@gmail.com" className="p-2 text-muted-foreground hover:text-primary transition-colors" aria-label="Email">
               <Mail size={18} />
             </a>
             <button
