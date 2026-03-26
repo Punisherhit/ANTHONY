@@ -1,12 +1,12 @@
 import { Github, Phone, Mail, Instagram, Facebook, MessageCircle } from "lucide-react";
 
 const socialLinks = [
-  { icon: Github, href: "https://github.com/anthonyderic", label: "GitHub" },
-  { icon: Phone, href: "tel:+1234567890", label: "Phone" },
-  { icon: Mail, href: "mailto:anthonyderic@email.com", label: "Email" },
-  { icon: MessageCircle, href: "https://wa.me/1234567890", label: "WhatsApp" },
-  { icon: Instagram, href: "https://instagram.com/anthonyderic", label: "Instagram" },
-  { icon: Facebook, href: "https://facebook.com/anthonyderic", label: "Facebook" },
+  { icon: Github, href: "https://github.com/Punisherhit", label: "GitHub" },
+  { icon: Phone, href: "tel:+245103120054", label: "Phone" },
+  { icon: Mail, href: "mailto:antondewin457@gmail.com", label: "Email" },
+  { icon: MessageCircle, href: "https://wa.me/245103120054", label: "WhatsApp" },
+  { icon: Instagram, href: "https://www.instagram.com/maasai_de_punisher/", label: "Instagram" },
+  { icon: Facebook, href: "https://web.facebook.com/anton.dewin.1", label: "Facebook" },
 ];
 
 const Footer = () => {

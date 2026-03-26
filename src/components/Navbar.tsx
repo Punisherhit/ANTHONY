@@ -83,7 +83,7 @@ const Navbar = () => {
 
         {/* Mobile */}
         <div className="flex md:hidden items-center gap-2">
-          <a href="https://github.com/anthonyderic" target="_blank" rel="noopener noreferrer" className="p-2 text-muted-foreground" aria-label="GitHub">
+          <a href="https://github.com/Punisherhit" target="_blank" rel="noopener noreferrer" className="p-2 text-muted-foreground" aria-label="GitHub">
             <Github size={18} />
           </a>
           <button onClick={toggleTheme} className="p-2 text-muted-foreground" aria-label="Toggle theme">

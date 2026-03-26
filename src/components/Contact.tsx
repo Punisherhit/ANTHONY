@@ -2,11 +2,11 @@ import { motion } from "framer-motion";
 import { Mail, Github, MessageCircle, Instagram, Facebook } from "lucide-react";
 
 const contacts = [
-  { icon: Mail, label: "Email", value: "anthonyderic@email.com", href: "mailto:anthonyderic@email.com" },
-  { icon: Github, label: "GitHub", value: "github.com/anthonyderic", href: "https://github.com/anthonyderic" },
-  { icon: MessageCircle, label: "WhatsApp", value: "Chat on WhatsApp", href: "https://wa.me/1234567890" },
-  { icon: Instagram, label: "Instagram", value: "@anthonyderic", href: "https://instagram.com/anthonyderic" },
-  { icon: Facebook, label: "Facebook", value: "Anthony Deric", href: "https://facebook.com/anthonyderic" },
+  { icon: Mail, label: "Email", value: "antondewin457@gmail.com", href: "mailto:antondewin457@gmail.com" },
+  { icon: Github, label: "GitHub", value: "github.com/Punisherhit", href: "https://github.com/Punisherhit" },
+  { icon: MessageCircle, label: "WhatsApp", value: "Chat on WhatsApp", href: "https://wa.me/245103120054" },
+  { icon: Instagram, label: "Instagram", value: "@maasai_de_punisher", href: "https://www.instagram.com/maasai_de_punisher/" },
+  { icon: Facebook, label: "Facebook", value: "Anthony Deric", href: "https://web.facebook.com/anton.dewin.1" },
 ];
 
 const Contact = () => {
