@@ -3,11 +3,11 @@ import { ExternalLink, ArrowUpRight } from "lucide-react";
 
 const projects = [
   {
-    name: "SecureNet Dashboard",
-    description: "Real-time network monitoring dashboard for a cybersecurity firm, enabling threat detection and traffic analysis.",
-    tech: ["React", "Node.js", "WebSocket", "Tailwind CSS"],
-    link: "#",
-    impact: "Reduced incident response time by 40%",
+    name: "Chimosa Enterprise Limited",
+    description: "A modern construction & services website for Chimosa Enterprise — a diversified company offering construction, medical supplies, transport, printing, real estate, and facility services.",
+    tech: ["React", "TypeScript", "Vite", "Tailwind CSS", "shadcn/ui"],
+    link: "https://chimosa.vercel.app/",
+    impact: "Live production site for a multi-service enterprise",
   },
   {
     name: "CloudSync CRM",
