@@ -1,9 +1,34 @@
+import { Github, Phone, Mail, Instagram, Facebook, MessageCircle } from "lucide-react";
+
+const socialLinks = [
+  { icon: Github, href: "https://github.com/anthonyderic", label: "GitHub" },
+  { icon: Phone, href: "tel:+1234567890", label: "Phone" },
+  { icon: Mail, href: "mailto:anthonyderic@email.com", label: "Email" },
+  { icon: MessageCircle, href: "https://wa.me/1234567890", label: "WhatsApp" },
+  { icon: Instagram, href: "https://instagram.com/anthonyderic", label: "Instagram" },
+  { icon: Facebook, href: "https://facebook.com/anthonyderic", label: "Facebook" },
+];
+
 const Footer = () => {
   return (
     <footer className="border-t border-border py-8 px-4">
-      <div className="container mx-auto flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-muted-foreground">
-        <p>© {new Date().getFullYear()} Anthony Deric. All rights reserved.</p>
-        <p className="font-mono text-xs">Built with precision & purpose.</p>
+      <div className="container mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+        <p className="text-sm text-muted-foreground">© {new Date().getFullYear()} Anthony Deric. All rights reserved.</p>
+        <div className="flex items-center gap-3">
+          {socialLinks.map((link) => (
+            <a
+              key={link.label}
+              href={link.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="p-2 text-muted-foreground hover:text-primary transition-colors"
+              aria-label={link.label}
+            >
+              <link.icon size={18} />
+            </a>
+          ))}
+        </div>
+        <p className="font-mono text-xs text-muted-foreground">Built with precision & purpose.</p>
       </div>
     </footer>
   );
