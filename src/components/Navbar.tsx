@@ -1,13 +1,15 @@
 import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { useTheme } from "@/contexts/ThemeContext";
-import { Sun, Moon, Menu, X } from "lucide-react";
+import { Sun, Moon, Menu, X, Github, Phone, Mail } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 
 const navLinks = [
-  { label: "Home", path: "/" },
-  { label: "My Journey", path: "/journey" },
+  { label: "About", path: "/#about" },
+  { label: "Skills", path: "/#skills" },
+  { label: "Projects", path: "/#projects" },
   { label: "Contact", path: "/#contact" },
+  { label: "My Journey", path: "/journey" },
 ];
 
 const Navbar = () => {
@@ -28,13 +30,12 @@ const Navbar = () => {
   return (
     <nav className="fixed top-0 left-0 right-0 z-50 border-b border-border bg-background/80 backdrop-blur-xl">
       <div className="container mx-auto flex h-16 items-center justify-between px-4">
-        <Link to="/" className="text-xl font-bold tracking-tight">
-          <span className="gradient-text">ANTHONY</span>{" "}
-          <span className="text-foreground">DERIC</span>
+        <Link to="/" className="text-2xl font-bold tracking-widest font-mono">
+          <span className="neon-text">A.D</span>
         </Link>
 
         {/* Desktop */}
-        <div className="hidden md:flex items-center gap-8">
+        <div className="hidden md:flex items-center gap-6">
           {navLinks.map((link) =>
             link.path.startsWith("/#") ? (
               <Link
@@ -59,22 +60,33 @@ const Navbar = () => {
               </Link>
             )
           )}
-          <button
-            onClick={toggleTheme}
-            className="p-2 rounded-lg bg-secondary text-secondary-foreground hover:bg-primary hover:text-primary-foreground transition-colors"
-            aria-label="Toggle theme"
-          >
-            {theme === "dark" ? <Sun size={18} /> : <Moon size={18} />}
-          </button>
+
+          <div className="flex items-center gap-2 ml-2 border-l border-border pl-4">
+            <a href="https://github.com/anthonyderic" target="_blank" rel="noopener noreferrer" className="p-2 text-muted-foreground hover:text-primary transition-colors" aria-label="GitHub">
+              <Github size={18} />
+            </a>
+            <a href="tel:+1234567890" className="p-2 text-muted-foreground hover:text-primary transition-colors" aria-label="Phone">
+              <Phone size={18} />
+            </a>
+            <a href="mailto:anthonyderic@email.com" className="p-2 text-muted-foreground hover:text-primary transition-colors" aria-label="Email">
+              <Mail size={18} />
+            </a>
+            <button
+              onClick={toggleTheme}
+              className="p-2 rounded-lg text-muted-foreground hover:text-primary transition-colors"
+              aria-label="Toggle theme"
+            >
+              {theme === "dark" ? <Sun size={18} /> : <Moon size={18} />}
+            </button>
+          </div>
         </div>
 
         {/* Mobile */}
-        <div className="flex md:hidden items-center gap-3">
-          <button
-            onClick={toggleTheme}
-            className="p-2 rounded-lg bg-secondary text-secondary-foreground"
-            aria-label="Toggle theme"
-          >
+        <div className="flex md:hidden items-center gap-2">
+          <a href="https://github.com/anthonyderic" target="_blank" rel="noopener noreferrer" className="p-2 text-muted-foreground" aria-label="GitHub">
+            <Github size={18} />
+          </a>
+          <button onClick={toggleTheme} className="p-2 text-muted-foreground" aria-label="Toggle theme">
             {theme === "dark" ? <Sun size={18} /> : <Moon size={18} />}
           </button>
           <button onClick={() => setMobileOpen(!mobileOpen)} className="p-2 text-foreground">
