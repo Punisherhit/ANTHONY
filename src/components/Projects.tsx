@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
-import { ExternalLink, ArrowUpRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
+import { useLanguage } from "@/contexts/LanguageContext";
 
 const projects = [
   {
@@ -47,6 +48,8 @@ const projects = [
 ];
 
 const Projects = () => {
+  const { t } = useLanguage();
+
   return (
     <section className="section-padding" id="projects">
       <div className="container mx-auto">
@@ -57,8 +60,8 @@ const Projects = () => {
           transition={{ duration: 0.5 }}
           className="mb-14"
         >
-          <p className="text-sm font-mono text-primary mb-2">// DEPLOYED PROJECTS</p>
-          <h2 className="text-3xl md:text-4xl font-bold">Real-World Solutions</h2>
+          <p className="text-sm font-mono text-primary mb-2">{t("projects.label")}</p>
+          <h2 className="text-3xl md:text-4xl font-bold">{t("projects.title")}</h2>
         </motion.div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">

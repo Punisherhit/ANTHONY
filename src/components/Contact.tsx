@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { Mail, Github, MessageCircle, Instagram, Facebook } from "lucide-react";
+import { useLanguage } from "@/contexts/LanguageContext";
 
 const contacts = [
   { icon: Mail, label: "Email", value: "antondewin457@gmail.com", href: "mailto:antondewin457@gmail.com" },
@@ -10,6 +11,8 @@ const contacts = [
 ];
 
 const Contact = () => {
+  const { t } = useLanguage();
+
   return (
     <section className="section-padding" id="contact">
       <div className="container mx-auto">
@@ -20,8 +23,8 @@ const Contact = () => {
           transition={{ duration: 0.5 }}
           className="mb-14"
         >
-          <p className="text-sm font-mono text-primary mb-2">// GET IN TOUCH</p>
-          <h2 className="text-3xl md:text-4xl font-bold">Contact Me</h2>
+          <p className="text-sm font-mono text-primary mb-2">{t("contact.label")}</p>
+          <h2 className="text-3xl md:text-4xl font-bold">{t("contact.title")}</h2>
         </motion.div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 max-w-4xl">

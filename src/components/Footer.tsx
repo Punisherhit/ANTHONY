@@ -1,4 +1,5 @@
 import { Github, Phone, Mail, Instagram, Facebook, MessageCircle } from "lucide-react";
+import { useLanguage } from "@/contexts/LanguageContext";
 
 const socialLinks = [
   { icon: Github, href: "https://github.com/Punisherhit", label: "GitHub" },
@@ -10,10 +11,12 @@ const socialLinks = [
 ];
 
 const Footer = () => {
+  const { t } = useLanguage();
+
   return (
     <footer className="border-t border-border py-8 px-4">
       <div className="container mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
-        <p className="text-sm text-muted-foreground">© {new Date().getFullYear()} Anthony Deric. All rights reserved.</p>
+        <p className="text-sm text-muted-foreground">© {new Date().getFullYear()} Anthony Deric. {t("footer.rights")}</p>
         <div className="flex items-center gap-3">
           {socialLinks.map((link) => (
             <a
@@ -28,7 +31,7 @@ const Footer = () => {
             </a>
           ))}
         </div>
-        <p className="font-mono text-xs text-muted-foreground">Built with precision & purpose.</p>
+        <p className="font-mono text-xs text-muted-foreground">{t("footer.built")}</p>
       </div>
     </footer>
   );

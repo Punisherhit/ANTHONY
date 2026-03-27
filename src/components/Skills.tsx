@@ -1,16 +1,19 @@
 import { motion } from "framer-motion";
 import { Code2, Shield, Network, Smartphone, Cpu, Wrench } from "lucide-react";
-
-const skillCategories = [
-  { icon: Code2, title: "Engineering", skills: ["React", "Node.js", "TypeScript"] },
-  { icon: Shield, title: "Cybersecurity", skills: ["Nmap", "Vulnerability Testing", "Penetration Testing"] },
-  { icon: Network, title: "Networking", skills: ["VLANs", "Routing", "DHCP", "Cisco"] },
-  { icon: Smartphone, title: "Mobile Dev", skills: ["React Native"] },
-  { icon: Cpu, title: "Emerging Tech", skills: ["IoT", "Robotics"] },
-  { icon: Wrench, title: "IT Support", skills: ["Troubleshooting", "Hardware", "Technician"] },
-];
+import { useLanguage } from "@/contexts/LanguageContext";
 
 const Skills = () => {
+  const { t } = useLanguage();
+
+  const skillCategories = [
+    { icon: Code2, title: t("skills.engineering"), skills: ["React", "Node.js", "TypeScript"] },
+    { icon: Shield, title: t("skills.cybersecurity"), skills: ["Nmap", "Vulnerability Testing", "Penetration Testing"] },
+    { icon: Network, title: t("skills.networking"), skills: ["VLANs", "Routing", "DHCP", "Cisco"] },
+    { icon: Smartphone, title: t("skills.mobileDev"), skills: ["React Native"] },
+    { icon: Cpu, title: t("skills.emergingTech"), skills: ["IoT", "Robotics"] },
+    { icon: Wrench, title: t("skills.itSupport"), skills: ["Troubleshooting", "Hardware", "Technician"] },
+  ];
+
   return (
     <section className="section-padding" id="skills">
       <div className="container mx-auto">
@@ -22,7 +25,7 @@ const Skills = () => {
           className="text-center mb-14"
         >
           <h2 className="text-3xl md:text-5xl font-bold font-mono">
-            <span className="neon-text">Skills</span>
+            <span className="neon-text">{t("skills.title")}</span>
           </h2>
           <div className="w-20 h-1 bg-primary mx-auto mt-4 rounded-full" />
         </motion.div>
@@ -30,7 +33,7 @@ const Skills = () => {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {skillCategories.map((cat, i) => (
             <motion.div
-              key={cat.title}
+              key={i}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
