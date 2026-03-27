@@ -84,12 +84,14 @@ const Hero = () => {
                 View My Work
                 <ArrowRight size={16} />
               </button>
-              <button
+              <motion.button
+                animate={{ y: [0, -6, 0] }}
+                transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
                 className="px-7 py-3 rounded-lg font-semibold text-sm border border-border text-foreground hover:bg-secondary transition-colors flex items-center gap-2"
               >
                 Download CV
                 <Download size={16} />
-              </button>
+              </motion.button>
             </div>
           </motion.div>
 
