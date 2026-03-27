@@ -82,16 +82,10 @@ const Hero = () => {
             transition={{ duration: 0.7 }}
           >
             <p className="text-lg md:text-xl text-muted-foreground font-mono mb-4">
-              <motion.span
-                key={greetingIndex}
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -10 }}
-                transition={{ duration: 0.4 }}
-                className="text-accent font-bold"
-              >
-                {greetings[greetingIndex]}
-              </motion.span>
+              <span className="text-accent font-bold">
+                {displayedText}
+                <span className="animate-pulse">|</span>
+              </span>
               , I'm
             </p>
 
