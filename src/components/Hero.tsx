@@ -53,7 +53,7 @@ const Hero = () => {
           setIsTyping(false);
           setDisplayedText("");
           setGreetingIndex((prev) => (prev + 1) % greetings.length);
-        }, 1500);
+        }, 3500);
         return () => clearTimeout(timeout);
       }
     } else {
