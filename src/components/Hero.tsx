@@ -1,5 +1,11 @@
 import { motion } from "framer-motion";
 import { ArrowRight, Download } from "lucide-react";
+import { useState, useEffect } from "react";
+
+const greetings = [
+  "Hello", "Habari", "Bonjour", "Hallo", "Ciao",
+  "Hola", "你好", "こんにちは", "Привет", "مرحبا"
+];
 
 const codeSnippet = `import { Engineer } from 'anthony/career';
 
