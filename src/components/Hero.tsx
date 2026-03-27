@@ -49,7 +49,6 @@ const Hero = () => {
         }, 100);
         return () => clearTimeout(timeout);
       } else {
-        // Finished typing, wait then move to next
         const timeout = setTimeout(() => {
           setIsTyping(false);
           setDisplayedText("");
