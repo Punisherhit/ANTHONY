@@ -1,21 +1,24 @@
 import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { useTheme } from "@/contexts/ThemeContext";
-import { Sun, Moon, Menu, X, Github, Phone, Mail } from "lucide-react";
+import { useLanguage, languageNames, type Language } from "@/contexts/LanguageContext";
+import { Sun, Moon, Menu, X, Github, Phone, Mail, Globe } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
-
-const navLinks = [
-  { label: "About", path: "/#about" },
-  { label: "Skills", path: "/#skills" },
-  { label: "Projects", path: "/#projects" },
-  { label: "Contact", path: "/#contact" },
-  { label: "My Journey", path: "/journey" },
-];
 
 const Navbar = () => {
   const { theme, toggleTheme } = useTheme();
+  const { language, setLanguage, t } = useLanguage();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [langOpen, setLangOpen] = useState(false);
   const location = useLocation();
+
+  const navLinks = [
+    { label: t("nav.about"), path: "/#about" },
+    { label: t("nav.skills"), path: "/#skills" },
+    { label: t("nav.projects"), path: "/#projects" },
+    { label: t("nav.contact"), path: "/#contact" },
+    { label: t("nav.journey"), path: "/journey" },
+  ];
 
   const handleNavClick = (path: string) => {
     setMobileOpen(false);
@@ -71,6 +74,43 @@ const Navbar = () => {
             <a href="mailto:antondewin457@gmail.com" className="p-2 text-muted-foreground hover:text-primary transition-colors" aria-label="Email">
               <Mail size={18} />
             </a>
+
+            {/* Language Selector */}
+            <div className="relative">
+              <button
+                onClick={() => setLangOpen(!langOpen)}
+                className="p-2 rounded-lg text-muted-foreground hover:text-primary transition-colors flex items-center gap-1"
+                aria-label="Change language"
+              >
+                <Globe size={18} />
+                <span className="text-xs font-mono uppercase">{language}</span>
+              </button>
+              <AnimatePresence>
+                {langOpen && (
+                  <motion.div
+                    initial={{ opacity: 0, y: -5 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -5 }}
+                    className="absolute right-0 top-full mt-2 w-40 rounded-xl border border-border bg-card shadow-lg overflow-hidden z-50"
+                  >
+                    {(Object.keys(languageNames) as Language[]).map((lang) => (
+                      <button
+                        key={lang}
+                        onClick={() => { setLanguage(lang); setLangOpen(false); }}
+                        className={`w-full text-left px-4 py-2.5 text-sm transition-colors ${
+                          language === lang
+                            ? "bg-primary/10 text-primary font-semibold"
+                            : "text-card-foreground hover:bg-secondary"
+                        }`}
+                      >
+                        {languageNames[lang]}
+                      </button>
+                    ))}
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
+
             <button
               onClick={toggleTheme}
               className="p-2 rounded-lg text-muted-foreground hover:text-primary transition-colors"
@@ -83,6 +123,39 @@ const Navbar = () => {
 
         {/* Mobile */}
         <div className="flex md:hidden items-center gap-2">
+          <div className="relative">
+            <button
+              onClick={() => setLangOpen(!langOpen)}
+              className="p-2 text-muted-foreground"
+              aria-label="Change language"
+            >
+              <Globe size={18} />
+            </button>
+            <AnimatePresence>
+              {langOpen && (
+                <motion.div
+                  initial={{ opacity: 0, y: -5 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -5 }}
+                  className="absolute right-0 top-full mt-2 w-40 rounded-xl border border-border bg-card shadow-lg overflow-hidden z-50"
+                >
+                  {(Object.keys(languageNames) as Language[]).map((lang) => (
+                    <button
+                      key={lang}
+                      onClick={() => { setLanguage(lang); setLangOpen(false); }}
+                      className={`w-full text-left px-4 py-2.5 text-sm transition-colors ${
+                        language === lang
+                          ? "bg-primary/10 text-primary font-semibold"
+                          : "text-card-foreground hover:bg-secondary"
+                      }`}
+                    >
+                      {languageNames[lang]}
+                    </button>
+                  ))}
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </div>
           <a href="https://github.com/Punisherhit" target="_blank" rel="noopener noreferrer" className="p-2 text-muted-foreground" aria-label="GitHub">
             <Github size={18} />
           </a>
