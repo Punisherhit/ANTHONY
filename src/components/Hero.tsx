@@ -36,13 +36,31 @@ developer.solve(yourChallenge);`;
 
 const Hero = () => {
   const [greetingIndex, setGreetingIndex] = useState(0);
+  const [displayedText, setDisplayedText] = useState("");
+  const [isTyping, setIsTyping] = useState(true);
 
   useEffect(() => {
-    const interval = setInterval(() => {
-      setGreetingIndex((prev) => (prev + 1) % greetings.length);
-    }, 2000);
-    return () => clearInterval(interval);
-  }, []);
+    const currentGreeting = greetings[greetingIndex];
+    
+    if (isTyping) {
+      if (displayedText.length < currentGreeting.length) {
+        const timeout = setTimeout(() => {
+          setDisplayedText(currentGreeting.slice(0, displayedText.length + 1));
+        }, 100);
+        return () => clearTimeout(timeout);
+      } else {
+        // Finished typing, wait then move to next
+        const timeout = setTimeout(() => {
+          setIsTyping(false);
+          setDisplayedText("");
+          setGreetingIndex((prev) => (prev + 1) % greetings.length);
+        }, 1500);
+        return () => clearTimeout(timeout);
+      }
+    } else {
+      setIsTyping(true);
+    }
+  }, [displayedText, greetingIndex, isTyping]);
 
   const scrollTo = (id: string) => {
     document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
@@ -64,16 +82,10 @@ const Hero = () => {
             transition={{ duration: 0.7 }}
           >
             <p className="text-lg md:text-xl text-muted-foreground font-mono mb-4">
-              <motion.span
-                key={greetingIndex}
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -10 }}
-                transition={{ duration: 0.4 }}
-                className="text-accent font-bold"
-              >
-                {greetings[greetingIndex]}
-              </motion.span>
+              <span className="text-accent font-bold">
+                {displayedText}
+                <span className="animate-pulse">|</span>
+              </span>
               , I'm
             </p>
 
