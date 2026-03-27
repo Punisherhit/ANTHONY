@@ -1,5 +1,11 @@
 import { motion } from "framer-motion";
 import { ArrowRight, Download } from "lucide-react";
+import { useState, useEffect } from "react";
+
+const greetings = [
+  "Hello", "Habari", "Bonjour", "Hallo", "Ciao",
+  "Hola", "你好", "こんにちは", "Привет", "مرحبا"
+];
 
 const codeSnippet = `import { Engineer } from 'anthony/career';
 
@@ -29,6 +35,15 @@ const developer = new Anthony();
 developer.solve(yourChallenge);`;
 
 const Hero = () => {
+  const [greetingIndex, setGreetingIndex] = useState(0);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setGreetingIndex((prev) => (prev + 1) % greetings.length);
+    }, 2000);
+    return () => clearInterval(interval);
+  }, []);
+
   const scrollTo = (id: string) => {
     document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
   };
@@ -49,7 +64,17 @@ const Hero = () => {
             transition={{ duration: 0.7 }}
           >
             <p className="text-lg md:text-xl text-muted-foreground font-mono mb-4">
-              Hello, I'm
+              <motion.span
+                key={greetingIndex}
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -10 }}
+                transition={{ duration: 0.4 }}
+                className="text-accent font-bold"
+              >
+                {greetings[greetingIndex]}
+              </motion.span>
+              , I'm
             </p>
 
             <h1 className="text-5xl md:text-7xl lg:text-8xl font-bold tracking-tight mb-6 neon-text font-mono">
@@ -68,12 +93,14 @@ const Hero = () => {
                 View My Work
                 <ArrowRight size={16} />
               </button>
-              <button
+              <motion.button
+                animate={{ y: [0, -6, 0] }}
+                transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
                 className="px-7 py-3 rounded-lg font-semibold text-sm border border-border text-foreground hover:bg-secondary transition-colors flex items-center gap-2"
               >
                 Download CV
                 <Download size={16} />
-              </button>
+              </motion.button>
             </div>
           </motion.div>
 
