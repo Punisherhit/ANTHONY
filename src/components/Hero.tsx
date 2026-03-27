@@ -36,13 +36,31 @@ developer.solve(yourChallenge);`;
 
 const Hero = () => {
   const [greetingIndex, setGreetingIndex] = useState(0);
+  const [displayedText, setDisplayedText] = useState("");
+  const [isTyping, setIsTyping] = useState(true);
 
   useEffect(() => {
-    const interval = setInterval(() => {
-      setGreetingIndex((prev) => (prev + 1) % greetings.length);
-    }, 2000);
-    return () => clearInterval(interval);
-  }, []);
+    const currentGreeting = greetings[greetingIndex];
+    
+    if (isTyping) {
+      if (displayedText.length < currentGreeting.length) {
+        const timeout = setTimeout(() => {
+          setDisplayedText(currentGreeting.slice(0, displayedText.length + 1));
+        }, 100);
+        return () => clearTimeout(timeout);
+      } else {
+        // Finished typing, wait then move to next
+        const timeout = setTimeout(() => {
+          setIsTyping(false);
+          setDisplayedText("");
+          setGreetingIndex((prev) => (prev + 1) % greetings.length);
+        }, 1500);
+        return () => clearTimeout(timeout);
+      }
+    } else {
+      setIsTyping(true);
+    }
+  }, [displayedText, greetingIndex, isTyping]);
 
   const scrollTo = (id: string) => {
     document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
