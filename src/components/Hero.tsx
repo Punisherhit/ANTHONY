@@ -49,12 +49,11 @@ const Hero = () => {
         }, 100);
         return () => clearTimeout(timeout);
       } else {
-        // Finished typing, wait then move to next
         const timeout = setTimeout(() => {
           setIsTyping(false);
           setDisplayedText("");
           setGreetingIndex((prev) => (prev + 1) % greetings.length);
-        }, 1500);
+        }, 3500);
         return () => clearTimeout(timeout);
       }
     } else {
