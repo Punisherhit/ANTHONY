@@ -138,7 +138,7 @@ const translations: Record<Language, Record<string, string>> = {
     "journey.story.title": "Hadithi Yangu",
     "journey.story.p1": "Nilizaliwa katika mji wa pwani wa Malindi, Kenya mwaka 2004. Safari yangu ya teknolojia ilianza nilipokuwa na umri wa miaka sita tu wakati mjomba wangu alileta kompyuta ya zamani nyumbani.",
     "journey.story.p2": "Kukua Malindi kulinipa mtazamo wa kipekee kuhusu jinsi teknolojia inavyoweza kuunganisha jamii. Katika Shule ya Msingi ya Upweoni, nilikuwa na bahati ya kuwa na walimu waliotambua shauku yangu.",
-    "journey.story.p3": "Mwaka 2019, nilianza elimu yangu ya sekondari katika Shule ya Sekondari ya Wavulana ya Ganze. Hapa ndipo hamu yangu ya usalama wa mtandao ilipoibuka.",
+    "journey.story.p3": "Mwaka 2019, nilianza elimu yangu ya sekondari katika Shule ya Sekondari ya Wavulana ya Ganze. Wakati huo, jukwaa la serikali ya Kenya la eCitizen lilivunjwa na kundi la wadukuzi la Anonymous, tukio ambalo lilisikitisha taifa zima na kunivutia sana. Tukio hilo lilichochea shauku yangu ya usalama wa mtandao — nilitaka kuelewa jinsi mashambulizi kama hayo yanavyotokea na jinsi ya kuyazuia.",
     "journey.story.p4": "Baada ya kumaliza elimu yangu ya sekondari mwaka 2022, nilichukua kozi mbalimbali za mtandaoni. Februari 2024, nilifurahi kujiunga na Kituo cha Rasilimali cha Elimu.",
     "journey.story.p5": "Leo, nikiwa na umri wa miaka 20, ninajenga kazi katika makutano ya maendeleo ya programu na usalama wa mtandao.",
     "journey.timeline.title": "Ratiba Yangu",
