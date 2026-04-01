@@ -390,7 +390,7 @@ const translations: Record<Language, Record<string, string>> = {
     "journey.story.title": "Mi Historia",
     "journey.story.p1": "Nacido en la ciudad costera de Malindi, Kenia en 2004, siempre me ha fascinado cómo funcionan las cosas. Mi viaje en la tecnología comenzó cuando tenía solo seis años.",
     "journey.story.p2": "Crecer en Malindi me dio una perspectiva única sobre cómo la tecnología puede cerrar brechas. En la Escuela Primaria Upweoni, tuve la suerte de tener maestros que reconocieron mi pasión.",
-    "journey.story.p3": "En 2019, comencé mi educación secundaria en la Escuela Secundaria Ganze Boys. Aquí surgió mi interés por la ciberseguridad.",
+    "journey.story.p3": "En 2019, comencé mi educación secundaria en la Escuela Secundaria Ganze Boys. Fue durante ese tiempo que la plataforma eCitizen del gobierno keniano fue hackeada por el grupo de hackers Anonymous, un evento que sacudió a la nación y captó mi atención. Ese incidente encendió mi pasión por la ciberseguridad — quería entender cómo ocurren tales ataques y cómo prevenirlos.",
     "journey.story.p4": "Después de completar mi educación secundaria en 2022, tomé varios cursos en línea. En febrero de 2024, me uní al Centro de Recursos Elimu.",
     "journey.story.p5": "Hoy, a los 20 años, estoy construyendo una carrera en la intersección del desarrollo de software y la ciberseguridad.",
     "journey.timeline.title": "Mi Línea de Tiempo",
