@@ -453,7 +453,7 @@ const translations: Record<Language, Record<string, string>> = {
     "journey.story.title": "我的故事",
     "journey.story.p1": "2004年出生于肯尼亚沿海城市马林迪，我一直对事物的运作方式着迷。我的技术之旅始于六岁时，叔叔带回了一台旧电脑。",
     "journey.story.p2": "在马林迪长大让我对技术如何弥合差距有了独特的视角。在Upweoni小学，我很幸运有认识到我热情的老师。",
-    "journey.story.p3": "2019年，我开始在Ganze男子中学接受中等教育。正是在这里，我对网络安全的兴趣首次萌发。",
+    "journey.story.p3": "2019年，我开始在Ganze男子中学接受中等教育。就在那段时间，肯尼亚政府的eCitizen平台被Anonymous黑客组织入侵，这一事件震惊了全国并引起了我的关注。那次事件点燃了我对网络安全的热情——我想了解这样的攻击是如何发生的，更重要的是如何防止它们。",
     "journey.story.p4": "2022年完成中等教育后，我参加了各种在线课程。2024年2月，我加入了Elimu资源中心。",
     "journey.story.p5": "今天，20岁的我正在软件开发和网络安全的交叉领域建立职业生涯。",
     "journey.timeline.title": "我的时间线",
