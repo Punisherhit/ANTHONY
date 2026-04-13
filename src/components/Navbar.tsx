@@ -31,7 +31,7 @@ const Navbar = () => {
   };
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 border-b border-border bg-background/80 backdrop-blur-xl">
+    <nav className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-xl">
       <div className="container mx-auto flex h-16 items-center justify-between px-4">
         <Link to="/" className="text-2xl font-bold tracking-widest font-mono">
           <span className="neon-text">A.D</span>
@@ -64,7 +64,7 @@ const Navbar = () => {
             )
           )}
 
-          <div className="flex items-center gap-2 ml-2 border-l border-border pl-4">
+          <div className="flex items-center gap-2 ml-2 pl-4">
             <a href="https://github.com/Punisherhit" target="_blank" rel="noopener noreferrer" className="p-2 text-muted-foreground hover:text-primary transition-colors" aria-label="GitHub">
               <Github size={18} />
             </a>
@@ -174,7 +174,7 @@ const Navbar = () => {
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
-            className="md:hidden border-t border-border bg-background overflow-hidden"
+            className="md:hidden bg-background overflow-hidden"
           >
             <div className="flex flex-col p-4 gap-3">
               {navLinks.map((link) => (
