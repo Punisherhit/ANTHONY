@@ -68,7 +68,7 @@ const Projects = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.4, delay: i * 0.08 }}
-              className="group relative p-6 rounded-xl border border-border bg-card card-elevated block"
+              className="group relative p-6 rounded-xl bg-card card-elevated block"
             >
               <div className="flex items-start justify-between mb-4">
                 <h3 className="text-lg font-semibold text-card-foreground group-hover:text-primary transition-colors">
