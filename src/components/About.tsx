@@ -47,7 +47,7 @@ const About = () => {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5 }}
-            className="p-8 rounded-xl border border-border bg-card"
+            className="p-8 rounded-xl bg-card"
           >
             <div className="space-y-5 text-muted-foreground leading-relaxed font-mono text-sm">
               <p>{renderStyledText(t("about.p1"))}</p>
@@ -64,7 +64,7 @@ const About = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.4, delay: i * 0.1 }}
-                className="p-6 rounded-xl border border-border bg-card card-elevated"
+                className="p-6 rounded-xl bg-card card-elevated"
               >
                 <h3 className="text-lg font-semibold text-primary mb-2 font-mono">{s.title}</h3>
                 <p className="text-sm text-muted-foreground font-mono">{s.desc}</p>

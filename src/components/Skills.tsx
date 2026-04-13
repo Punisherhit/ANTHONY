@@ -38,7 +38,7 @@ const Skills = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.4, delay: i * 0.1 }}
-              className="p-6 rounded-xl border border-border bg-card card-elevated group"
+              className="p-6 rounded-xl bg-card card-elevated group"
             >
               <div className="w-10 h-10 rounded-lg flex items-center justify-center mb-4 bg-primary/10">
                 <cat.icon size={20} className="text-primary" />

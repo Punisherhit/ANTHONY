@@ -14,7 +14,7 @@ const Footer = () => {
   const { t } = useLanguage();
 
   return (
-    <footer className="border-t border-border py-8 px-4">
+    <footer className="py-8 px-4">
       <div className="container mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
         <p className="text-sm text-muted-foreground">© {new Date().getFullYear()} Anthony Deric. {t("footer.rights")}</p>
         <div className="flex items-center gap-3">
