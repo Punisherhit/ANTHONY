@@ -38,6 +38,13 @@ const projects = [
     link: "https://coolkid-adventures.vercel.app/",
     impact: "Live tourism & adventure site",
   },
+  {
+    name: "Black Green",
+    description: "A creative agency website for Black Green — specializing in photography, videography, social media content, and all things digital media and storytelling.",
+    tech: ["React", "TypeScript", "Vite", "Tailwind CSS", "shadcn/ui"],
+    link: "https://blackgreen.vercel.app/",
+    impact: "Live creative agency site",
+  },
 ];
 
 const Projects = () => {
