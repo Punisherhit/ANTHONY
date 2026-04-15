@@ -105,11 +105,12 @@ const Hero = () => {
                 <ArrowRight size={16} />
               </button>
               <motion.button
+                disabled
                 animate={{ y: [0, -6, 0] }}
                 transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
-                className="px-7 py-3 rounded-lg font-semibold text-sm border border-border text-foreground hover:bg-secondary transition-colors flex items-center gap-2"
+                className="px-7 py-3 rounded-lg font-semibold text-sm border border-border text-foreground opacity-50 cursor-not-allowed flex items-center gap-2"
               >
-                {t("hero.downloadCV")}
+                COMING SOON
                 <Download size={16} />
               </motion.button>
             </div>
